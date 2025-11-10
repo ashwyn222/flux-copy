@@ -80,3 +80,9 @@ $RECYCLE.BIN/
 # Development
 .cache/
 .parcel-cache/
+
+# Personal setup scripts (keep local only)
+setup-personal-git.sh
+github-setup.sh
+PERSONAL-GITHUB-SETUP.md
+QUICK-START-GITHUB.md
