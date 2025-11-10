@@ -238,10 +238,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Ashwin Kumar Sharma**
+**Ashwin Sharma**
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+- GitHub: [@ashwyn222](https://github.com/ashwyn222)
+- Email: ashwyn222@gmail.com
 
 ---
 
@@ -290,6 +290,6 @@ If you encounter any issues or have questions:
 ---
 
 <div align="center">
-  <p>Made with ❤️ by Ashwin Kumar Sharma</p>
+  <p>Made with ❤️ by Ashwin Sharma</p>
   <p>⭐ Star this repo if you find it helpful!</p>
 </div>
