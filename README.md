@@ -29,10 +29,10 @@
 ## 📸 Screenshots
 
 ### Light Theme
-![FluxCopy Light Theme](docs/screenshots/light-theme.png)
+![FluxCopy Light Theme](docs/screenshots/light_theme.png)
 
 ### Dark Theme
-![FluxCopy Dark Theme](docs/screenshots/dark-theme.png)
+![FluxCopy Dark Theme](docs/screenshots/dark_theme.png)
 
 ### Summary
 ![Summary](docs/screenshots/summary.png)
