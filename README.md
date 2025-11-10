@@ -34,8 +34,14 @@
 ### Dark Theme
 ![FluxCopy Dark Theme](docs/screenshots/dark-theme.png)
 
-### Copy Progress
-![Copy Progress](docs/screenshots/copy-progress.png)
+### Summary
+![Summary](docs/screenshots/summary.png)
+
+### View Log
+![View Log](docs/screenshots/view_log.png)
+
+### Settings
+![Settings](docs/screenshots/settings.png)
 
 ---
 
