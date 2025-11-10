@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flux Copy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="assets/icons/mouse_transparent.png" alt="Flux Copy" class="header-icon">
+            <span class="header-title">Flux Copy</span>
+        </div>
+        <div class="header-right">
+            <button class="view-summary-btn" id="viewSummaryBtn" title="View Last Summary">
+                <i class="fas fa-chart-bar"></i>
+                <span>View Last Summary</span>
+            </button>
+            <button class="settings-btn" id="settingsBtn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Source and Target Location Panels -->
+        <div class="location-panels">
+            <div class="location-panel">
+                <label class="location-label">Source Location</label>
+                <div class="location-input-group">
+                    <input type="text" class="location-input" id="sourceInput" placeholder="No location selected" readonly>
+                    <button class="folder-btn" id="sourceBtn" title="Select source">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="location-panel">
+                <label class="location-label">Target Location</label>
+                <div class="location-input-group">
+                    <input type="text" class="location-input" id="targetInput" placeholder="No location selected" readonly>
+                    <button class="folder-btn" id="targetBtn" title="Select target">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="action-container">
+            <button class="action-btn" id="actionBtn">
+                <svg class="action-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="actionIcon">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span id="actionText">Start Copy</span>
+            </button>
+        </div>
+
+        <!-- File Transfer Progress -->
+        <div class="progress-section">
+            <h3 class="progress-title">File Transfer Progress</h3>
+            <div class="file-list" id="fileList">
+                <!-- File items will be dynamically added here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <i class="fas fa-cog"></i>
+                    <span class="modal-title">Settings</span>
+                </div>
+                <button class="modal-close" id="settingsCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <div class="setting-label">Dark Mode</div>
+                        <div class="setting-description">Toggle between light and dark theme</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-primary" id="settingsDoneBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completion Modal -->
+    <div class="modal-overlay" id="completionModal">
+        <div class="modal completion-modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <svg class="completion-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span class="modal-title">Copy Operation Complete</span>
+                </div>
+                <button class="modal-close" id="completionCloseBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-value" id="totalFiles">0</div>
+                        <div class="summary-label">Total Files</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-value" id="totalSize">0 MB</div>
+                        <div class="summary-label">Total Size</div>
+                    </div>
+                    <div class="summary-card success-card">
+                        <div class="summary-value" id="successFiles">0 files</div>
+                        <div class="summary-label">Successfully Copied</div>
+                    </div>
+                    <div class="summary-card error-card">
+                        <div class="summary-value" id="errorFiles">0 files</div>
+                        <div class="summary-label">Errors</div>
+                    </div>
+                </div>
+                <div class="error-details" id="errorDetails" style="display: none;">
+                    <h4 class="error-details-title">Error Details</h4>
+                    <div class="error-list" id="errorList"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-secondary" id="completionCloseBtn2">Close</button>
+                <button class="modal-btn-primary" id="viewLogBtn">View Log</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Viewer Modal -->
+    <div class="modal-overlay" id="logModal">
+        <div class="modal log-modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span class="modal-title">Log Viewer</span>
+                </div>
+                <button class="modal-close" id="logCloseBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="log-content" id="logContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-primary" id="logCloseBtn2">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Dialog Modal -->
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal error-modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span class="modal-title" id="errorModalTitle">Error</span>
+                </div>
+                <button class="modal-close" id="errorCloseBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="error-message" id="errorModalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-primary" id="errorOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
